@@ -1,0 +1,16 @@
+{
+  "status": "application_not_implemented",
+  "engine_path": "models/tensorrt/yolo11n_thermal_fp32.engine",
+  "preprocessing_contract": "configs/preprocessing/thermal_3ch.json",
+  "source_path": null,
+  "source_fps": null,
+  "tracking": {
+    "algorithm": "ByteTrack",
+    "class_aware": true,
+    "high_score_threshold": 0.5,
+    "low_score_threshold": 0.1,
+    "note": "Initial placeholders; tune on validation sequences only. Verify threshold semantics in the selected implementation."
+  },
+  "virtual_camera": {"enabled": false, "selected_track_id": null},
+  "output_root": "outputs"
+}

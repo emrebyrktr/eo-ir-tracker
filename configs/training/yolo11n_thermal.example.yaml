@@ -1,0 +1,19 @@
+# Proposed first experiment, not an executed or tuned configuration.
+# Prepare the dataset YAML and pin software versions before use.
+task: detect
+mode: train
+model: yolo11n.pt
+data: configs/datasets/tmtv.yolo.example.yaml
+imgsz: 640
+batch: 1
+epochs: 50
+device: 0
+workers: 2
+cache: false
+seed: 42
+deterministic: true
+hsv_h: 0.0
+hsv_s: 0.0
+hsv_v: 0.0
+project: models/checkpoints
+name: yolo11n_thermal_3ch_baseline

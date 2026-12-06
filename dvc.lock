@@ -1,0 +1,20 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+    - path: data/raw/tmtv
+      hash: md5
+      md5: 551d378efedc042f3fa6aecff7376426.dir
+      size: 428584222
+      nfiles: 2729
+    - path: scripts/preprocess.py
+      hash: md5
+      md5: 4c2cd590dea3b69ed6aaffcd6c71d9c3
+      size: 1897
+    outs:
+    - path: data/processed/tmtv_3ch
+      hash: md5
+      md5: 638a71d044e456e64ecc76d8ed9f6b7b.dir
+      size: 1410237937
+      nfiles: 5384

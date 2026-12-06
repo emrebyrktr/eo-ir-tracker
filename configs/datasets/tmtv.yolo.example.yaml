@@ -1,0 +1,13 @@
+# Draft: replace path after archive validation and conversion.
+# This file does not describe data that already exists.
+path: REPLACE_WITH_ABSOLUTE_PATH_TO_DATA_PROCESSED_TMTV_3CH
+train: images/train
+val: images/val
+test: images/test
+channels: 3
+names:
+  0: person
+  1: bicycle
+  2: car
+  3: ship
+  4: animal

@@ -1,0 +1,17 @@
+{
+  "observed_on": "2026-12-06",
+  "platform": "Windows",
+  "gpu": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory_mib": 4096,
+    "compute_capability": "7.5",
+    "driver_version": "621.40"
+  },
+  "python_observed": "3.11.4",
+  "cmake_on_path": false,
+  "importable_packages_observed": ["cv2", "numpy", "yaml"],
+  "cuda_toolkit_version": null,
+  "tensorrt_version": null,
+  "dependency_versions_pinned": false,
+  "note": "Host observations only; a validated development environment has not been installed or frozen."
+}

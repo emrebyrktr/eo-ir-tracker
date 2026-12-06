@@ -1,0 +1,38 @@
+# Environments, Python caches and native builds
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+cmake-build-*/
+.vs/
+*.user
+
+# Data, models and generated outputs; retain directory placeholders.
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/README.md
+models/**
+!models/**/
+!models/**/.gitkeep
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep
+
+# Downloaded artifacts and local configuration
+*.zip
+*.7z
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+!data/**/*.dvc
+!data/**/.gitignore

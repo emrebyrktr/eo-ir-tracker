@@ -1,0 +1,8 @@
+stages:
+  preprocess:
+    cmd: python scripts/preprocess.py
+    deps:
+    - data/raw/tmtv
+    - scripts/preprocess.py
+    outs:
+    - data/processed/tmtv_3ch
