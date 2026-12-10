@@ -1,0 +1,6 @@
+outs:
+- md5: d9a2c5302b2516c2e08855e5e0ebae35.dir
+  size: 547282812
+  nfiles: 9541
+  hash: md5
+  path: flir_dogs

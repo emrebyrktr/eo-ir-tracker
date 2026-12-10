@@ -1,0 +1,6 @@
+outs:
+- md5: be8018db03d5c05350cb77040d648470.dir
+  size: 6486194317
+  nfiles: 31282
+  hash: md5
+  path: flir

@@ -1,0 +1,66 @@
+name: eo-ir-tracker
+
+services:
+  minio:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM golang:1.24.8 AS builder
+        RUN CGO_ENABLED=0 go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+        FROM alpine:3.22
+        RUN apk add --no-cache ca-certificates
+        COPY --from=builder /go/bin/minio /usr/local/bin/minio
+        ENTRYPOINT ["minio"]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - ./storage/minio:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mlflow:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.11-slim
+        RUN pip install --no-cache-dir mlflow==3.18.1 boto3==1.44.22
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_DEFAULT_REGION: us-east-1
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./storage/mlflow:/mlflow
+    depends_on:
+      minio:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        python - <<'PY'
+        import os
+        import boto3
+        s3 = boto3.client("s3", endpoint_url=os.environ["MLFLOW_S3_ENDPOINT_URL"])
+        bucket = "eo-ir-tracker"
+        if bucket not in [item["Name"] for item in s3.list_buckets()["Buckets"]]:
+            s3.create_bucket(Bucket=bucket)
+        PY
+        exec mlflow server \
+          --host 0.0.0.0 \
+          --port 5000 \
+          --backend-store-uri sqlite:////mlflow/mlflow.db \
+          --serve-artifacts \
+          --artifacts-destination s3://eo-ir-tracker
+    restart: unless-stopped

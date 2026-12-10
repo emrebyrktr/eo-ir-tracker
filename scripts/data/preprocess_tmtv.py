@@ -2,7 +2,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 raw = root / "data/raw/tmtv"
 output = root / "data/processed/tmtv_3ch"
 

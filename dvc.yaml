@@ -1,8 +1,45 @@
 stages:
   preprocess:
-    cmd: python scripts/preprocess.py
+    cmd: python scripts/data/preprocess_tmtv.py
     deps:
+    - scripts/data/preprocess_tmtv.py
     - data/raw/tmtv
-    - scripts/preprocess.py
     outs:
     - data/processed/tmtv_3ch
+
+  train:
+    cmd: python scripts/training/train_tmtv_baseline.py
+    deps:
+    - scripts/training/train_tmtv_baseline.py
+    - configs/config.yaml
+    - configs/datasets/data.yaml
+    - requirements.txt
+    - data/processed/tmtv_3ch
+    outs:
+    - models/checkpoints/yolo11n_thermal
+
+  evaluate:
+    cmd: python scripts/evaluation.py
+    deps:
+    - scripts/evaluation.py
+    - configs/config.yaml
+    - configs/datasets/data.yaml
+    - requirements.txt
+    - data/processed/tmtv_3ch
+    - models/checkpoints/yolo11n_tmtv_extra/weights/best.pt
+    outs:
+    - outputs/evaluation/yolo11n_tmtv_extra
+  preprocess_flir:
+    cmd: python scripts/data/preprocess_flir.py
+    deps:
+    - data/raw/flir
+    - scripts/data/preprocess_flir.py
+    outs:
+    - data/processed/flir
+  preprocess_extra:
+    cmd: python scripts/data/preprocess_extra.py
+    deps:
+    - data/raw/flir_dogs
+    - scripts/data/preprocess_extra.py
+    outs:
+    - data/processed/flir_extra

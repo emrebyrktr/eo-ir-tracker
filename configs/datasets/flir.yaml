@@ -1,0 +1,10 @@
+train: ../../data/processed/flir/images/train
+val: ../../data/processed/flir/images/val
+test: ../../data/processed/flir/images/test
+
+channels: 3
+
+names:
+  0: person
+  1: bicycle
+  2: car

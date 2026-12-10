@@ -1,16 +1,16 @@
 schema: '2.0'
 stages:
   preprocess:
-    cmd: python scripts/preprocess.py
+    cmd: python scripts/data/preprocess_tmtv.py
     deps:
     - path: data/raw/tmtv
       hash: md5
       md5: 551d378efedc042f3fa6aecff7376426.dir
       size: 428584222
       nfiles: 2729
-    - path: scripts/preprocess.py
+    - path: scripts/data/preprocess_tmtv.py
       hash: md5
-      md5: 4c2cd590dea3b69ed6aaffcd6c71d9c3
+      md5: 2b36e04ee612019c4ab957c1242820d5
       size: 1897
     outs:
     - path: data/processed/tmtv_3ch
@@ -18,3 +18,39 @@ stages:
       md5: 638a71d044e456e64ecc76d8ed9f6b7b.dir
       size: 1410237937
       nfiles: 5384
+  preprocess_flir:
+    cmd: python scripts/data/preprocess_flir.py
+    deps:
+    - path: data/raw/flir
+      hash: md5
+      md5: be8018db03d5c05350cb77040d648470.dir
+      size: 6486194317
+      nfiles: 31282
+    - path: scripts/data/preprocess_flir.py
+      hash: md5
+      md5: 439f98c37ed8764a9766cf77dd300a3a
+      size: 1677
+    outs:
+    - path: data/processed/flir
+      hash: md5
+      md5: 5d135c905fab9bb41dae79939368ef98.dir
+      size: 1508162085
+      nfiles: 31270
+  preprocess_extra:
+    cmd: python scripts/data/preprocess_extra.py
+    deps:
+    - path: data/raw/flir_dogs
+      hash: md5
+      md5: d9a2c5302b2516c2e08855e5e0ebae35.dir
+      size: 547282812
+      nfiles: 9541
+    - path: scripts/data/preprocess_extra.py
+      hash: md5
+      md5: ed800033703cc605053d9f9801f0319c
+      size: 2162
+    outs:
+    - path: data/processed/flir_extra
+      hash: md5
+      md5: 53a3d0ad0ec384ce051b9a645db540c8.dir
+      size: 33431338
+      nfiles: 1074

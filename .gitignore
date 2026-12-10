@@ -1,38 +1,98 @@
-# Environments, Python caches and native builds
+# Python environments and caches
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Native build outputs
 build/
 cmake-build-*/
 .vs/
 *.user
+*.o
+*.obj
+*.pdb
+*.exe
+*.dll
+*.lib
+*.exp
+*.ilk
+*.so
+*.a
 
-# Data, models and generated outputs; retain directory placeholders.
-data/**
-!data/**/
-!data/**/.gitkeep
-!data/README.md
-models/**
-!models/**/
-!models/**/.gitkeep
-outputs/**
-!outputs/**/
-!outputs/**/.gitkeep
+# Data stays in DVC; keep metadata and directory placeholders
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+!/data/**/*.dvc
+!/data/**/.gitignore
 
-# Downloaded artifacts and local configuration
-*.zip
-*.7z
+# Models and generated outputs; keep directory placeholders
+/models/**
+!/models/**/
+!/models/**/.gitkeep
+/outputs/**
+!/outputs/**/
+!/outputs/**/.gitkeep
+
+# Downloaded training runs and default experiment outputs
+/yolo11n_flir/
+/runs/
+/wandb/
+
+# Local MLflow and MinIO storage
+/storage/
+/mlruns/
+/mlartifacts/
+/minio-data/
+/minio_data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Exported model files outside models/
 *.pt
 *.pth
 *.onnx
+*.onnx.data
 *.engine
 *.plan
+*.torchscript
+*.safetensors
+
+# Dataset and checkpoint archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# Local credentials and environment values
 .env
 .env.*
+!.env.example
+!.env.template
+.aws/
+.mc/
+secrets/
+*.pem
+*.key
+
+# Local logs and OS metadata
+*.log
 Thumbs.db
 Desktop.ini
-!data/**/*.dvc
-!data/**/.gitignore
+.DS_Store
+__MACOSX/
