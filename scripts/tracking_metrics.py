@@ -3,9 +3,10 @@ import csv
 import numpy as np
 from trackeval.metrics import HOTA, Identity, CLEAR
 from trackeval.datasets._base_dataset import _BaseDataset
+import sys
 
 root = Path(__file__).resolve().parents[1]
-folder = root / "outputs/tracking"
+folder = root / "outputs/tracking" / (sys.argv[1] if len(sys.argv) > 1 else "")
 class_map = {1: 0, 2: 1, 4: 2, 5: 3, 6: 4}
 metrics = [
     HOTA(),

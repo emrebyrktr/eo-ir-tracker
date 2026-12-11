@@ -14,3 +14,5 @@ mlflow-skinny==3.18.1
 onnx==1.23.2
 onnxslim==0.1.99
 onnxruntime==1.32.0
+
+tensorrt-cu12==10.13.3.9.post1
