@@ -4,6 +4,7 @@ torch==2.7.1+cu126
 torchvision==0.22.1+cu126
 ultralytics==8.4.228
 numpy==2.4.6
+scipy==1.17.1
 opencv-python==5.1.0.95
 PyYAML==6.0.4
 lap==0.5.12

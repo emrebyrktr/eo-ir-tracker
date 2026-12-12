@@ -18,3 +18,5 @@
 Ölçümler sabit kameralı, kayıtlı TMTV sekanslarında ve tek bir GTX 1650 üzerinde yapıldı. Uygulama dosyaları sırayla işler. Gerçek kamera, hareketli platform, canlı kuyruk, Jetson, INT8 veya RGB-termal füzyon ölçümü yoktur. Termal görüntüyü üç kanala kopyalamak görünür ışık sensörü eklemez. Dijital kadraj yalnızca görüntüleme içindir.
 
 C++ testi Extra motorunu doğrular. En yüksek tespit sonucunu veren FLIR → TMTV modelinin aynı takip deneyinden nasıl çıkacağı henüz bilinmiyor. Yeni bir karşılaştırmada doğrulama sekanslarıyla karar verilip bağımsız test yalnızca son raporda kullanılmalıdır.
+
+[Sınıf bazında hata analizi ve deney planı](ERROR_ANALYSIS.md)

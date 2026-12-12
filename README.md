@@ -13,7 +13,7 @@ Sabit bir termal kameradan kaydedilmiş sekanslarda nesneleri tespit edip karele
 
 Tespit karşılaştırmasında öne çıkan model ile uygulamada çalışan model farklı. C++ doğrulamasında daha önce dışa aktarılmış **TMTV Extra** engine'ini korudum. Böylece dil ve çalışma ortamı değişirken model sabit kaldı. Transfer modelinin TensorRT hızı veya takip kalitesi bu sonuçlardan çıkarılamaz.
 
-[Kurulum](docs/SETUP.md) · [Veri ve etiketler](docs/DATASETS.md) · [C++ mimarisi](docs/ARCHITECTURE.md) · [Ölçüm ayrıntıları](docs/BENCHMARKS.md) · [Sonuç dosyaları](docs/results)
+[Hata analizi ve deney planı](docs/ERROR_ANALYSIS.md) · [Kurulum](docs/SETUP.md) · [Veri ve etiketler](docs/DATASETS.md) · [C++ mimarisi](docs/ARCHITECTURE.md) · [Ölçüm ayrıntıları](docs/BENCHMARKS.md) · [Sonuç dosyaları](docs/results)
 
 ## Demo
 

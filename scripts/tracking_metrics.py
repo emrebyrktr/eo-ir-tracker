@@ -14,6 +14,7 @@ metrics = [
     CLEAR({"PRINT_CONFIG": False}),
 ]
 results = {}
+changes = {}
 
 for sequence in sorted((root / "data/raw/tmtv/test").iterdir()):
     gt = np.loadtxt(sequence / "gt.txt", delimiter=",", ndmin=2)
@@ -22,6 +23,11 @@ for sequence in sorted((root / "data/raw/tmtv/test").iterdir()):
         delimiter=",", skiprows=1, ndmin=2,
     ).reshape(-1, 8)
     gt[:, 6] = [class_map[int(c)] for c in gt[:, 6]]
+    transitions = []
+    for track_id in np.unique(pred[:, 1]):
+        labels = pred[pred[:, 1] == track_id, 7].astype(int)
+        transitions.append(sum(x != y for x, y in zip(labels, labels[1:])))
+    changes[sequence.name] = [len(transitions), sum(x > 0 for x in transitions), sum(transitions)]
     frames = sorted(
         int(p.stem.rsplit("_", 1)[-1])
         for p in (sequence / "images").iterdir()
@@ -67,4 +73,15 @@ with (folder / "tracking_metrics.csv").open(
             round(100 * scores["HOTA"]["HOTA"].mean(), 2),
             round(100 * scores["Identity"]["IDF1"], 2),
             int(scores["CLEAR"]["IDSW"]),
+        ])
+
+changes["ALL"] = np.sum(list(changes.values()), axis=0)
+with (folder / "tracking_details.csv").open("w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["sequence", "DetA", "AssA", "LocA", "IDSW", "Frag", "ids", "ids_with_label_change", "label_changes"])
+    for sequence, scores in results.items():
+        writer.writerow([
+            sequence,
+            *(round(100 * scores["HOTA"][k].mean(), 2) for k in ("DetA", "AssA", "LocA")),
+            int(scores["CLEAR"]["IDSW"]), int(scores["CLEAR"]["Frag"]), *changes[sequence],
         ])
