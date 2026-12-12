@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="274" viewBox="0 0 900 274" role="img" aria-labelledby="title description">
+  <title id="title">Python ve C++ takip sonuçları</title>
+  <desc id="description">Python 44,02 FPS, ortalama 22,72 ms, P95 34,98 ms. C++ 74,02 FPS, ortalama 13,51 ms, P95 20,07 ms. Her ikisinde HOTA %61,20, IDF1 %68,84 ve 83 kimlik değişimi.</desc>
+  <rect width="900" height="274" rx="14" fill="#101c2b"/>
+  <g font-family="Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="28" y="37" fill="#f2f6fa" font-size="22" font-weight="650">Takip hızı</text>
+    <text x="157" y="37" fill="#b2c5d8" font-size="18" font-weight="400">GTX 1650  ·  TMTV Extra FP16</text>
+    <text x="870" y="37" fill="#54e4ca" font-size="22" font-weight="700" text-anchor="end">1,68× hız</text>
+    <path d="M28 56 L872 56" stroke="#293c52" stroke-width="1"/>
+    <text x="28" y="89" fill="#b2c5d8" font-size="18" font-weight="600">Uygulama</text>
+    <text x="175" y="89" fill="#b2c5d8" font-size="18" font-weight="600">Saniyedeki kare sayısı</text>
+    <text x="666" y="89" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">Ort. süre</text>
+    <text x="811" y="89" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">P95</text>
+    <text x="28" y="133" fill="#f2f6fa" font-size="20" font-weight="600">Python</text>
+    <rect x="175" y="115" width="178.3" height="23" fill="#94add2" rx="4"/>
+    <text x="368.3" y="134" fill="#f2f6fa" font-size="20" font-weight="700">44,02 FPS</text>
+    <text x="666" y="133" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">22,72 ms</text>
+    <text x="811" y="133" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">34,98 ms</text>
+    <text x="28" y="184" fill="#f2f6fa" font-size="20" font-weight="600">C++</text>
+    <rect x="175" y="166" width="299.8" height="23" fill="#54e4ca" rx="4"/>
+    <text x="489.8" y="185" fill="#54e4ca" font-size="20" font-weight="700">74,02 FPS</text>
+    <text x="666" y="184" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">13,51 ms</text>
+    <text x="811" y="184" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">20,07 ms</text>
+    <path d="M28 212 L872 212" stroke="#293c52" stroke-width="1"/>
+    <text x="28" y="249" fill="#b2c5d8" font-size="18" font-weight="500">Her iki uygulamada</text>
+    <text x="252" y="249" fill="#f2f6fa" font-size="20" font-weight="600">HOTA  %61,20</text>
+    <text x="463" y="249" fill="#f2f6fa" font-size="20" font-weight="600">IDF1  %68,84</text>
+    <text x="670" y="249" fill="#f2f6fa" font-size="20" font-weight="600">83 kimlik değişimi</text>
+  </g>
+</svg>

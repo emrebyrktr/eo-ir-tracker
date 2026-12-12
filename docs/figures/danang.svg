@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288" role="img" aria-labelledby="title description">
+  <title id="title">Gemi takibi ve dijital kadraj</title>
+  <desc id="description">DaNang_02 sekansındaki 1, 72 ve 143. karelerin takip koordinatları. Turuncu kutu ID 1, kesikli çizgi geminin o ana kadarki izi. Yeşil alan 2× kadrajın görüntü içindeki konumunu gösteriyor.</desc>
+  <rect width="900" height="288" rx="14" fill="#101c2b"/>
+  <g font-family="Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+    <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#213448" stroke-width="1"/></pattern></defs>
+    <text x="28" y="38" fill="#f2f6fa" font-size="22" font-weight="650">DaNang_02</text>
+    <text x="163" y="38" fill="#b2c5d8" font-size="19" font-weight="400">/  143 kare</text>
+    <rect x="483" y="24" width="22" height="14" fill="#ffbd78" rx="2"/>
+    <text x="515" y="38" fill="#f2f6fa" font-size="18" font-weight="500">Gemi · ID 1</text>
+    <rect x="664" y="22" width="24" height="16" fill="#164949" rx="2" stroke="#54e4ca" stroke-width="2"/>
+    <text x="698" y="38" fill="#f2f6fa" font-size="18" font-weight="500">2× dijital kadraj</text>
+    <g transform="translate(30 61)">
+    <rect x="0" y="0" width="264" height="198" fill="#0b1522" rx="4"/>
+    <rect x="0" y="0" width="264" height="198" fill="url(#grid)" rx="4" stroke="#364a60"/>
+    <rect x="61.1" y="50.7" width="132" height="99" fill="#1fa89e" rx="1" fill-opacity=".16" stroke="#54e4ca" stroke-width="2"/>
+    <path d="M119.1 100.2h16 M127.1 92.2v16" stroke="#54e4ca" stroke-width="1.5"/>
+    <rect x="0.2" y="115.5" width="35.3" height="22.7" fill="#ffbd78" rx="1" fill-opacity=".25" stroke="#ffbd78" stroke-width="2.2"/>
+    <circle cx="17.9" cy="126.8" r="3.5" fill="#ffbd78"/>
+    <text x="14" y="28" fill="#f2f6fa" font-size="18" font-weight="600">1. kare</text>
+    </g>
+    <g transform="translate(318 61)">
+    <rect x="0" y="0" width="264" height="198" fill="#0b1522" rx="4"/>
+    <rect x="0" y="0" width="264" height="198" fill="url(#grid)" rx="4" stroke="#364a60"/>
+    <rect x="57.8" y="78.8" width="132" height="99" fill="#1fa89e" rx="1" fill-opacity=".16" stroke="#54e4ca" stroke-width="2"/>
+    <path d="M115.8 128.3h16 M123.8 120.3v16" stroke="#54e4ca" stroke-width="1.5"/>
+    <polyline points="17.9,126.8 22.6,127.7 27.4,127.6 32.2,127.5 36.8,128 41.8,127.5 46.7,127.4 51.3,127.5 55.9,127.6 60.5,127.4 64.9,128.2 69.8,127.7 74.7,127.5 79.5,127.6 83.9,128 88.7,127.7 93.4,127.4 98.3,127.7 102.4,127.9 107.2,128.1 111.7,127.8 116.1,128.3 120.9,128 125.5,127.7 128.5,128.2" fill="none" stroke="#ffbd78" stroke-width="2" stroke-dasharray="5 4" opacity=".9"/>
+    <rect x="111.6" y="117.5" width="33.9" height="21.4" fill="#ffbd78" rx="1" fill-opacity=".25" stroke="#ffbd78" stroke-width="2.2"/>
+    <circle cx="128.5" cy="128.2" r="3.5" fill="#ffbd78"/>
+    <text x="14" y="28" fill="#f2f6fa" font-size="18" font-weight="600">72. kare</text>
+    </g>
+    <g transform="translate(606 61)">
+    <rect x="0" y="0" width="264" height="198" fill="#0b1522" rx="4"/>
+    <rect x="0" y="0" width="264" height="198" fill="url(#grid)" rx="4" stroke="#364a60"/>
+    <rect x="132" y="80" width="132" height="99" fill="#1fa89e" rx="1" fill-opacity=".16" stroke="#54e4ca" stroke-width="2"/>
+    <path d="M190 129.5h16 M198 121.5v16" stroke="#54e4ca" stroke-width="1.5"/>
+    <polyline points="17.9,126.8 22.6,127.7 27.4,127.6 32.2,127.5 36.8,128 41.8,127.5 46.7,127.4 51.3,127.5 55.9,127.6 60.5,127.4 64.9,128.2 69.8,127.7 74.7,127.5 79.5,127.6 83.9,128 88.7,127.7 93.4,127.4 98.3,127.7 102.4,127.9 107.2,128.1 111.7,127.8 116.1,128.3 120.9,128 125.5,127.7 129.8,128.2 134.5,128.2 139.3,127.7 143.9,127.6 148.6,128.3 153,128.1 157.7,128 162.3,128.4 166.9,128.7 171.8,128.6 176.1,128.7 180.9,129.3 185.8,129 190.5,129.2 195,129.3 200.1,129.6 204.7,129.2 209.6,129.6 214.5,129.7 219.6,129.4 224.4,128.9 229.3,129.2 233.7,129.8 238.9,129.3 240.2,129.7" fill="none" stroke="#ffbd78" stroke-width="2" stroke-dasharray="5 4" opacity=".9"/>
+    <rect x="222.5" y="119.3" width="35.4" height="20.9" fill="#ffbd78" rx="1" fill-opacity=".25" stroke="#ffbd78" stroke-width="2.2"/>
+    <circle cx="240.2" cy="129.7" r="3.5" fill="#ffbd78"/>
+    <text x="14" y="28" fill="#f2f6fa" font-size="18" font-weight="600">143. kare</text>
+    </g>
+  </g>
+</svg>

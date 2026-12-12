@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="348" viewBox="0 0 900 348" role="img" aria-labelledby="title description">
+  <title id="title">TMTV testinde üç eğitim deneyi</title>
+  <desc id="description">Her satırda önce genel mAP, ardından insan, bisiklet, otomobil ve gemi AP değerleri veriliyor. TMTV-only  %47,92 / %20,69 / %23,18 / %70,48 / %77,31. FLIR → TMTV  %51,58 / %31,34 / %20,81 / %71,96 / %82,21. TMTV Extra  %50,52 / %29,78 / %20,74 / %68,71 / %82,84</desc>
+  <rect width="900" height="348" rx="14" fill="#101c2b"/>
+  <g font-family="Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="28" y="37" fill="#f2f6fa" font-size="22" font-weight="650">TMTV testi</text>
+    <text x="165" y="37" fill="#b2c5d8" font-size="18" font-weight="400">802 kare  ·  5.025 kutu</text>
+    <circle cx="600" cy="31" r="5" fill="#54e4ca"/>
+    <text x="615" y="37" fill="#b2c5d8" font-size="18" font-weight="400">Sütundaki en yüksek değer</text>
+    <path d="M28 56 L872 56" stroke="#293c52" stroke-width="1"/>
+    <text x="28" y="90" fill="#b2c5d8" font-size="18" font-weight="600">Eğitim</text>
+    <text x="253" y="90" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">mAP@50–95</text>
+    <path d="M336 72 L336 286" stroke="#293c52" stroke-width="1"/>
+    <text x="412" y="90" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">İnsan</text>
+    <text x="539" y="90" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">Bisiklet</text>
+    <text x="666" y="90" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">Otomobil</text>
+    <text x="793" y="90" fill="#b2c5d8" font-size="18" font-weight="600" text-anchor="middle">Gemi</text>
+    <text x="28" y="136" fill="#f2f6fa" font-size="19" font-weight="600">TMTV-only</text>
+    <text x="253" y="131" fill="#f2f6fa" font-size="22" font-weight="500" text-anchor="middle">%47,92</text>
+    <rect x="204" y="142" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="204" y="142" width="47" height="6" fill="#94add2" rx="3"/>
+    <text x="412" y="131" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%20,69</text>
+    <rect x="363" y="142" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="363" y="142" width="20.3" height="6" fill="#94add2" rx="3"/>
+    <text x="539" y="131" fill="#54e4ca" font-size="20" font-weight="700" text-anchor="middle">%23,18</text>
+    <rect x="490" y="142" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="490" y="142" width="22.7" height="6" fill="#54e4ca" rx="3"/>
+    <text x="666" y="131" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%70,48</text>
+    <rect x="617" y="142" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="617" y="142" width="69.1" height="6" fill="#94add2" rx="3"/>
+    <text x="793" y="131" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%77,31</text>
+    <rect x="744" y="142" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="744" y="142" width="75.8" height="6" fill="#94add2" rx="3"/>
+    <text x="28" y="200" fill="#f2f6fa" font-size="19" font-weight="600">FLIR → TMTV</text>
+    <text x="253" y="195" fill="#54e4ca" font-size="22" font-weight="700" text-anchor="middle">%51,58</text>
+    <rect x="204" y="206" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="204" y="206" width="50.5" height="6" fill="#54e4ca" rx="3"/>
+    <text x="412" y="195" fill="#54e4ca" font-size="20" font-weight="700" text-anchor="middle">%31,34</text>
+    <rect x="363" y="206" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="363" y="206" width="30.7" height="6" fill="#54e4ca" rx="3"/>
+    <text x="539" y="195" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%20,81</text>
+    <rect x="490" y="206" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="490" y="206" width="20.4" height="6" fill="#94add2" rx="3"/>
+    <text x="666" y="195" fill="#54e4ca" font-size="20" font-weight="700" text-anchor="middle">%71,96</text>
+    <rect x="617" y="206" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="617" y="206" width="70.5" height="6" fill="#54e4ca" rx="3"/>
+    <text x="793" y="195" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%82,21</text>
+    <rect x="744" y="206" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="744" y="206" width="80.6" height="6" fill="#94add2" rx="3"/>
+    <text x="28" y="264" fill="#f2f6fa" font-size="19" font-weight="600">TMTV Extra</text>
+    <text x="253" y="259" fill="#f2f6fa" font-size="22" font-weight="500" text-anchor="middle">%50,52</text>
+    <rect x="204" y="270" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="204" y="270" width="49.5" height="6" fill="#94add2" rx="3"/>
+    <text x="412" y="259" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%29,78</text>
+    <rect x="363" y="270" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="363" y="270" width="29.2" height="6" fill="#94add2" rx="3"/>
+    <text x="539" y="259" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%20,74</text>
+    <rect x="490" y="270" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="490" y="270" width="20.3" height="6" fill="#94add2" rx="3"/>
+    <text x="666" y="259" fill="#f2f6fa" font-size="20" font-weight="500" text-anchor="middle">%68,71</text>
+    <rect x="617" y="270" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="617" y="270" width="67.3" height="6" fill="#94add2" rx="3"/>
+    <text x="793" y="259" fill="#54e4ca" font-size="20" font-weight="700" text-anchor="middle">%82,84</text>
+    <rect x="744" y="270" width="98" height="6" fill="#293c52" rx="3"/>
+    <rect x="744" y="270" width="81.2" height="6" fill="#54e4ca" rx="3"/>
+    <path d="M28 298 L872 298" stroke="#293c52" stroke-width="1"/>
+    <text x="28" y="328" fill="#b2c5d8" font-size="17" font-weight="400">Sınıf sütunları AP@50–95 değerlerini gösteriyor.</text>
+  </g>
+</svg>
