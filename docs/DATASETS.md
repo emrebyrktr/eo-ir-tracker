@@ -16,6 +16,8 @@ Kaynakta 13 train ve 5 test sekansı bulunur. `data/raw/tmtv/{train,test}/<sekan
 
 12 Aralık 2026 kontrolünde tüm 2.692 kaynak görüntü 640×480, tek kanallı uint8 olarak çözüldü. Üretilen PNG'lerin üç kanalı da kaynaktaki gri değerlerle eşleşti. Kareler arasında aynı ham piksel dizisinin tekrarı bulunmadı. Bu kontrol benzer sahneleri veya ardışık kareleri bağımsız örnek durumuna getirmez. 15.223 kutunun sınıf eşlemesi ve kırpma sonrası koordinatları kaynakla 0,001 piksel toleransında karşılaştırıldı. Bir karede aynı kaynak ID'nin tekrarına rastlanmadı.
 
+README’deki [GIF](figures/danang.gif), `DaNang_02` sekansında C++ uygulamasının ürettiği takip videosundan dönüştürüldü. Kaynak görüntüler [TMTV Thermal-MOT](https://github.com/aquarter147/TMTV_Thermal_MOT) veri setine aittir. [Kaynak deponun lisansı](https://github.com/aquarter147/TMTV_Thermal_MOT/blob/main/LICENSE) · © 2024 Tung Phan.
+
 ## FLIR ADAS
 
 [Veri erişimi](https://oem.flir.com/solutions/automotive/adas-dataset-form/) · [Dönüşüm](../scripts/data/preprocess_flir.py)
@@ -36,4 +38,4 @@ COCO kategori ID'leri 1, 2, 3 sırasıyla person, bicycle ve car olarak 0, 1, 2'
 
 [tmtv_extra.yaml](../configs/datasets/tmtv_extra.yaml) ile iki eğitim dizini birlikte okunur. Toplam 2.022 kare. Val ve test yalnızca TMTV'dir. FLIR ADAS ile TMTV'nin tamamının birlikte eğitildiği dördüncü bir koşu yoktur.
 
-FLIR ve Expansion betikleri aynı diskteki görüntü dosyalarına hardlink oluşturur. Ham ve işlenmiş dosyaların içeriğini yerinde düzenlemeyin. Görüntüler ve videolar bu depoda dağıtılmaz. Veriye erişim ve yeniden kullanım koşulları için her kaynağın sayfasına başvurun.
+FLIR ve Expansion betikleri aynı diskteki görüntü dosyalarına hardlink oluşturur. Ham ve işlenmiş dosyaların içeriğini yerinde düzenlemeyin. Ham görüntüler ve videolar bu depoda dağıtılmaz. Veriye erişim ve yeniden kullanım koşulları için her kaynağın sayfasına başvurun.

@@ -1,10 +1,13 @@
 # EO/IR Tracker
 
-EO/IR Tracker detects and tracks multiple objects in thermal video from a fixed camera. A **2× digital crop** follows the selected object.
+EO/IR Tracker detects and tracks multiple objects in thermal video from a fixed camera. The blue box on the left marks the **2× digital crop** shown on the right.
 
-![Ship position and 2× digital crop at frames 1, 72 and 143 of DaNang_02](docs/figures/danang.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/figures/danang.svg">
+  <img src="docs/figures/danang.gif" alt="Thermal footage of ship #1 crossing the frame as the digital crop follows it.">
+</picture>
 
-On `DaNang_02`, the selected ship kept **the same track ID across all 143 frames**. Its predicted bounding boxes had a **mean IoU of 95.57%** with the ground truth.
+In the `DaNang_02` sequence from [TMTV](https://github.com/aquarter147/TMTV_Thermal_MOT), the tracker kept **the same ID for ship #1 across all 143 source frames**. Its boxes had a **mean IoU of 95.57%** with the ground truth.
 
 ## Detection results
 
