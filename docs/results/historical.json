@@ -1,0 +1,16 @@
+{
+  "yolo11n_thermal": {
+    "metrics/precision(B)": 0.7893212370547085,
+    "metrics/recall(B)": 0.7543956900491015,
+    "metrics/mAP50(B)": 0.7618104373191817,
+    "metrics/mAP50-95(B)": 0.4806566964253821,
+    "fitness": 0.4806566964253821
+  },
+  "yolo11n_tmtv_extra": {
+    "metrics/precision(B)": 0.7846915928417324,
+    "metrics/recall(B)": 0.7846188602193261,
+    "metrics/mAP50(B)": 0.7935883622188157,
+    "metrics/mAP50-95(B)": 0.5066225877683908,
+    "fitness": 0.5066225877683908
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "python_fp16": {
+    "timed_frames": 3008,
+    "fps": 44.02028557785719,
+    "mean_ms": 22.716799468084638,
+    "p95_ms": 34.983720000047924,
+    "max_observed_device_used_mib": 876.9375
+  },
+  "cpp_fp16": {
+    "timed_frames": 3008,
+    "fps": 74.02038614452059,
+    "mean_ms": 13.50979172207447,
+    "p95_ms": 20.074475000000003,
+    "max_observed_device_used_mib": 840.938
+  },
+  "parity_per_round": {
+    "engine_sha256": "ece009f73955333e2539bfc2e560e8bcd776f149b20f14db297baee35f1d779c",
+    "warmup": 10,
+    "python_rows": 4830,
+    "cpp_rows": 4830,
+    "shared_frame_ids": 4830,
+    "class_disagreements": 0,
+    "max_xywh_error_px": 6.10203125006592e-05
+  }
+}

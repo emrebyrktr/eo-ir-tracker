@@ -1,52 +1,39 @@
-# Veri seti kararı
+# Veri hazırlama ve etiketler
 
-Kontrol tarihi: 6 Aralık 2026.
+## TMTV Thermal-MOT
 
-Güncel durum: veri kullanıcı tarafından `data/raw/tmtv/` içine çıkarıldı. Otomatik split çıktıları kaldırıldı. Kaynak train/test yapısı korunuyor; val ayrımını kullanıcı kodla yapacak.
+[Kaynak](https://github.com/aquarter147/TMTV_Thermal_MOT) · [Arşiv](https://drive.google.com/file/d/1Sv4acnazzl1vVELslddoosEMe2_4y841/view?usp=sharing) · [Yayın](https://doi.org/10.1515/comp-2025-0055)
 
-## Ana veri: TMTV Thermal-MOT
+Kaynakta 13 train ve 5 test sekansı bulunur. `data/raw/tmtv/{train,test}/<sekans>/` altında `images/`, `gt.txt` ve `seqinfo.ini` beklenir. [split_tmtv.py](../scripts/data/split_tmtv.py) train içinden DaNang_03, HoaLac_S01_07 ve HoaLac_S02_05 sekanslarını bütün olarak val'e taşır. Bu adım yalnızca yeni çıkarılmış arşivde uygulanır. DVC'deki kopya zaten ayrılmıştır.
 
-- [Yazarların deposu](https://github.com/aquarter147/TMTV_Thermal_MOT)
-- [Resmî depodan bağlantı verilen arşiv](https://drive.google.com/file/d/1Sv4acnazzl1vVELslddoosEMe2_4y841/view?usp=sharing)
-- [Yayın](https://doi.org/10.1515/comp-2025-0055)
+| Bölüm | Sekans | Kare | person | bicycle | car | ship | animal | Kutu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Train | 10 | 1.485 | 896 | 1.502 | 3.406 | 904 | 1.135 | 7.843 |
+| Val | 3 | 405 | 393 | 246 | 1.181 | 408 | 127 | 2.355 |
+| Test | 5 | 802 | 1.291 | 1.025 | 2.415 | 294 | 0 | 5.025 |
 
-Depoya göre veri, 640×480 çözünürlükte 18 termal sekans ve 2.692 kare içerir. Resmî bölümleme 13 eğitim ve 5 test sekansıdır. Beş sınıf vardır. Her sekansın `images/`, `gt.txt` ve `seqinfo.ini` bileşenleri bulunur. Etiket satırı `frame_id, track_id, x, y, w, h, class` biçimindedir.
+[preprocess_tmtv.py](../scripts/data/preprocess_tmtv.py) ham `frame,track_id,x,y,w,h,class` satırlarını okur. Kutuları çerçeveye kırpar, YOLO için sınıf ve normalize edilmiş `xc yc w h` yazar. Kaynak `1,2,4,5,6` değerleri sırasıyla `0 person, 1 bicycle, 2 car, 3 ship, 4 animal` olur. Takip kimlikleri ham `gt.txt` içinde kalır. [TrackEval girişi](../scripts/tracking_metrics.py) doğrudan bu dosyayı okur.
 
-Seçim nedeni: aynı kaynaktaki kutular tespit eğitiminde, kareler boyunca korunan kimlikler takip değerlendirmesinde kullanılabilir. Küçük başlangıç veri boyutu, dönüşüm ve C++ uygulamasını geliştirme sırasında hızlı iterasyon sağlar. Bu veriyle elde edilen sonuçlar farklı sensör veya sahalara genellenmiş başarı olarak yorumlanmayacak.
+12 Aralık 2026 kontrolünde tüm 2.692 kaynak görüntü 640×480, tek kanallı uint8 olarak çözüldü. Üretilen PNG'lerin üç kanalı da kaynaktaki gri değerlerle eşleşti. Kareler arasında aynı ham piksel dizisinin tekrarı bulunmadı. Bu kontrol benzer sahneleri veya ardışık kareleri bağımsız örnek durumuna getirmez. 15.223 kutunun sınıf eşlemesi ve kırpma sonrası koordinatları kaynakla 0,001 piksel toleransında karşılaştırıldı. Bir karede aynı kaynak ID'nin tekrarına rastlanmadı.
 
-## Sınıf eşlemesi
+## FLIR ADAS
 
-| Kaynak kimlik | Proje kimliği | Sınıf |
-|---|---|---|
-| 1 | 0 | person |
-| 2 | 1 | bicycle (kaynak adı: bike) |
-| 4 | 2 | car |
-| 5 | 3 | ship |
-| 6 | 4 | animal |
+[Veri erişimi](https://oem.flir.com/solutions/automotive/adas-dataset-form/) · [Dönüşüm](../scripts/data/preprocess_flir.py)
 
-Kaynak kimlikler ardışık olmadığı için dönüştürücü bu eşlemeyi açıkça uygulamalı. `track_id` kaybolmamalı; YOLO tespit etiketleri yanında ayrı MOT değerlendirme dosyaları üretilmeli. Yedi sütunlu kaynak dosya standart MOTChallenge dosyası gibi doğrudan okunmamalı.
+`data/raw/flir/` altında `images_thermal_train`, `images_thermal_val` ve `video_thermal_test` dizinleri bulunur. Her birinde `coco.json` ve onun gösterdiği görüntü yolları gerekir. Termal train, val ve test ayrımları korunur. RGB kareleri bu çalışmaya girmez.
 
-## İndirme ve hazırlama
+COCO kategori ID'leri 1, 2, 3 sırasıyla person, bicycle ve car olarak 0, 1, 2'ye dönüştürülür. Diğer etiketler filtrelenir. Bir nesnenin eğitim etiketlerine alınmaması görüntüde bulunmadığını göstermez. FLIR aşaması üç, hedef TMTV aşaması beş sınıflıdır.
 
-1. Arşivi resmî bağlantıdan `data/downloads/TMTV_ThermalMOT_Dataset.zip` konumuna indir.
-2. Orijinal `train/` ve `test/` dizinlerini `data/raw/tmtv/` altında koru. Gerçek sekans yapısı doğrulandı.
-3. Yapısal kontrolde 2.692 kare ve 15.223 etiket satırı doğrulandı. Arşiv SHA-256 değeri bilinmiyor. Sekans başına ilk görüntü uint8 ve tek kanal olarak örneklendi; tüm karelerin decode denetimi dönüşüm aşamasında yapılacak.
-4. Arşivdeki resmî 13 train ve 5 test sekansı doğrulandı. Train içinden seçilen sekansları val grubuna ayıran kodu kullanıcı yazıp çalıştıracak.
-5. Resmî eğitim grubundan sekans bazında doğrulama ayır. Ardışık kareleri rastgele train/val/test gruplarına dağıtma. Test verisini eşik, model veya hiperparametre seçmekte kullanma.
-6. `seqinfo.ini` üzerinden gerçek FPS ve kare numaralarını oku. Kaynak videonun FPS değeri ile uygulamanın işleme FPS değerini ayrı tut.
-7. Kutu koordinatlarının başlangıç kuralını, sınır taşmalarını ve kimlik tutarlılığını doğrula. Dönüştürülmüş etiketleri görüntü üzerine çizerek incele.
-8. Eğitim girdilerini `data/processed/tmtv_3ch/images/{train,val,test}/`, tespit etiketlerini eş `labels/` dizinlerine üret. Takip referansını `data/processed/tmtv_mot/` altında ayrıca sakla.
+## FLIR_IR_Expansion
 
-## Termal ön işleme
+[Kaynak](https://github.com/sensationTI/FLIR_IR_Expansion) · [Seçim ve dönüşüm](../scripts/data/preprocess_extra.py)
 
-İlk deney, 8 bit tek kanal girdinin üç kanala çoğaltılmasıdır. `R=G=B=I` işlemi yeni spektral bilgi eklemez; üç kanallı YOLO girişini sağlar. Önce gerçek veri tipini doğrula. Daha yüksek bit derinliği varsa 8 bite eşleme politikasını ayrıca belirle ve kaydet.
+`data/raw/flir_dogs/` altında `Thermal_24_bit/train`, `Yolo_annotation/train`, `driving_data` ve `driving_annotation` beklenir.
 
-Python eğitim, ONNX doğrulama ve C++ TensorRT uygulaması aynı ön işlemeyi kullanmalı. Taslak sözleşme: `configs/preprocessing/thermal_3ch.json`. Her kareye bağımsız min-max uygulama, CLAHE ve tek kanallı model başlangıç referansından ayrı deneylerdir.
+- Sıralı köpek alt kümesinden ilk görüntüden başlayarak her beşinci JPG alındı. 520 görüntünün kaynak YOLO kimlikleri 0, 1, 2, 3 iken projede 0, 1, 2, 4 kullanıldı.
+- XML dosyasında bike veya animal bulunan 17 yol görüntüsü seçildi. people → 0, bike → 1, car → 2 ve animal → 4. Seçilen karelerde eşleşen diğer nesnelerin kutuları da korundu.
+- Ek 537 karede 545 person, 19 bicycle, 1.257 car ve 514 animal etiketi vardır. Bu nedenle “520 köpek görüntüsü” ifadesi 520 ek hayvan kutusu anlamına gelmez.
 
-## Erişim ve kullanım bilgisi
+[tmtv_extra.yaml](../configs/datasets/tmtv_extra.yaml) ile iki eğitim dizini birlikte okunur. Toplam 2.022 kare. Val ve test yalnızca TMTV'dir. FLIR ADAS ile TMTV'nin tamamının birlikte eğitildiği dördüncü bir koşu yoktur.
 
-Depo ve Drive arşiv sayfası kontrol edildi. Veriyi kullanıcı indirip çıkardı. Kaynak dosyalar değiştirilmedi; otomatik oluşturulan kopyalar ve manifestler kaldırıldı. Arşivin kendi boyutu ve SHA-256 değeri bilinmiyor. Depoda MIT lisansı bulunuyor; çıkarılan sekanslarda ayrı veri lisansı yok. Büyük veri ve model dosyaları Git dışında tutulur.
-
-## Sonraki veri kaynağı
-
-[FLIR ADAS](https://oem.flir.com/solutions/automotive/adas-dataset-form/) görünür ve termal nesne tespiti, ek fine-tuning ve farklı sensörde değerlendirme için adaydır. İndirme hesabı/formu gerekiyor. Bu kaynağın etiketlerini ayrıca incelemeden sürekli takip kimliği veya piksel düzeyinde RGB-termal hizalama varsayılmayacak. İlk sürüm FLIR indirmesine bağlı değildir.
+FLIR ve Expansion betikleri aynı diskteki görüntü dosyalarına hardlink oluşturur. Ham ve işlenmiş dosyaların içeriğini yerinde düzenlemeyin. Görüntüler ve videolar bu depoda dağıtılmaz. Veriye erişim ve yeniden kullanım koşulları için her kaynağın sayfasına başvurun.

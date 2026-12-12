@@ -1,0 +1,46 @@
+{
+  "yolo11n_thermal": {
+    "split": "test",
+    "imgsz": 640,
+    "batch": 1,
+    "device": 0,
+    "workers": 0,
+    "quantize": 32,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "data": "configs/datasets/data.yaml",
+    "sha256": "d535dff3b8717afee2a9095cf26c285ca7372387a401a9d8124efed3a7c0363a"
+  },
+  "yolo11n_tmtv_transfer": {
+    "split": "test",
+    "imgsz": 640,
+    "batch": 1,
+    "device": 0,
+    "workers": 0,
+    "quantize": 32,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "data": "configs/datasets/data.yaml",
+    "sha256": "3c882b13ccaf98362c07b963bf35b72a240450977d77d103b755b61045197de0"
+  },
+  "yolo11n_tmtv_extra": {
+    "split": "test",
+    "imgsz": 640,
+    "batch": 1,
+    "device": 0,
+    "workers": 0,
+    "quantize": 32,
+    "rect": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "data": "configs/datasets/data.yaml",
+    "sha256": "eb74c1a13de7b4b730fad9e7a7ff70e2ff8bbd538c6cb69597d4f3cee60eb8fc"
+  },
+  "exports": {
+    "yolo11n_tmtv_extra.onnx": "6470b84c4dfaad10cc9a24eee34cd56c9641551826b84f5f062af43c98aa2c6d",
+    "yolo11n_tmtv_extra_fp16.engine": "ece009f73955333e2539bfc2e560e8bcd776f149b20f14db297baee35f1d779c",
+    "yolo11n_tmtv_extra_fp32.engine": "ec3d9b13ac1f8c32187db7a8c3b3cb331d1e9d8b4efe3e9e2b38862c9c7abd1c"
+  }
+}

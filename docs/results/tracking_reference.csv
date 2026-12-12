@@ -1,0 +1,11 @@
+model,sequence,HOTA,IDF1,IDSW,measured_frames,warmup_frames,fps,latency_mean_ms,latency_p95_ms
+pytorch_fp32,DaNang_02,84.3,93.7,1,133,10,38.71,25.83,37.85
+pytorch_fp32,HoaLac_S01_01,50.94,59.55,47,103,10,28.45,35.15,58.18
+pytorch_fp32,HoaLac_S01_02,54.61,58.26,34,182,10,29.15,34.3,60.63
+pytorch_fp32,HoaLac_S02_01,82.64,94.19,5,173,10,33.12,30.19,54.27
+pytorch_fp32,HoaLac_S04_01,25.49,31.79,11,161,10,37.88,26.4,51.22
+tensorrt_fp16,DaNang_02,84.39,94.02,1,133,10,65.78,15.2,20.7
+tensorrt_fp16,HoaLac_S01_01,49.79,58.58,35,103,10,57.86,17.28,21.97
+tensorrt_fp16,HoaLac_S01_02,55.55,60.73,31,182,10,59.7,16.75,21.72
+tensorrt_fp16,HoaLac_S02_01,82.64,94.23,5,173,10,60.42,16.55,21.52
+tensorrt_fp16,HoaLac_S04_01,25.43,31.97,11,161,10,76.48,13.08,17.28
