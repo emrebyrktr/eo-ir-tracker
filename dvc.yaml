@@ -1,45 +1,100 @@
 stages:
   preprocess:
     cmd: python scripts/data/preprocess_tmtv.py
-    deps:
-    - scripts/data/preprocess_tmtv.py
-    - data/raw/tmtv
-    outs:
-    - data/processed/tmtv_3ch
+    deps: [scripts/data/preprocess_tmtv.py, data/raw/tmtv]
+    outs: [data/processed/tmtv_3ch]
+
+  preprocess_flir:
+    cmd: python scripts/data/preprocess_flir.py
+    deps: [scripts/data/preprocess_flir.py, data/raw/flir]
+    outs: [data/processed/flir]
+
+  preprocess_extra:
+    cmd: python scripts/data/preprocess_extra.py
+    deps: [scripts/data/preprocess_extra.py, data/raw/flir_dogs]
+    outs: [data/processed/flir_extra]
 
   train:
     cmd: python scripts/training/train_tmtv_baseline.py
     deps:
-    - scripts/training/train_tmtv_baseline.py
-    - configs/config.yaml
-    - configs/datasets/data.yaml
-    - requirements.txt
-    - data/processed/tmtv_3ch
-    outs:
-    - models/checkpoints/yolo11n_thermal
+      - scripts/training/train_tmtv_baseline.py
+      - configs/config.yaml
+      - configs/datasets/data.yaml
+      - requirements.txt
+      - models/pretrained/yolo11n.pt
+      - data/processed/tmtv_3ch
+    outs: [models/checkpoints/yolo11n_thermal]
+
+  train_flir:
+    cmd: python scripts/training/train_flir.py
+    deps:
+      - scripts/training/train_flir.py
+      - configs/config.yaml
+      - configs/datasets/flir.yaml
+      - requirements.txt
+      - models/pretrained/yolo11n.pt
+      - data/processed/flir
+    outs: [models/checkpoints/yolo11n_flir]
+
+  transfer:
+    cmd: python scripts/training/train_tmtv_transfer.py
+    deps:
+      - scripts/training/train_tmtv_transfer.py
+      - configs/config.yaml
+      - configs/datasets/data.yaml
+      - requirements.txt
+      - models/checkpoints/yolo11n_flir/weights/best.pt
+      - data/processed/tmtv_3ch
+    outs: [models/checkpoints/yolo11n_tmtv_transfer]
+
+  train_extra:
+    cmd: python scripts/training/train_tmtv_extra.py
+    deps:
+      - scripts/training/train_tmtv_extra.py
+      - configs/config.yaml
+      - configs/datasets/tmtv_extra.yaml
+      - requirements.txt
+      - models/pretrained/yolo11n.pt
+      - data/processed/tmtv_3ch
+      - data/processed/flir_extra
+    outs: [models/checkpoints/yolo11n_tmtv_extra]
 
   evaluate:
-    cmd: python scripts/evaluation.py
+    cmd: python scripts/evaluation.py all
     deps:
-    - scripts/evaluation.py
-    - configs/config.yaml
-    - configs/datasets/data.yaml
-    - requirements.txt
-    - data/processed/tmtv_3ch
-    - models/checkpoints/yolo11n_tmtv_extra/weights/best.pt
+      - scripts/evaluation.py
+      - configs/config.yaml
+      - configs/datasets/data.yaml
+      - requirements.txt
+      - data/processed/tmtv_3ch
+      - models/checkpoints/yolo11n_thermal/weights/best.pt
+      - models/checkpoints/yolo11n_tmtv_transfer/weights/best.pt
+      - models/checkpoints/yolo11n_tmtv_extra/weights/best.pt
+    outs: [outputs/evaluation/test_640]
+
+  onnx:
+    cmd: python scripts/export_onnx.py
+    deps: [scripts/export_onnx.py, models/checkpoints/yolo11n_tmtv_extra/weights/best.pt, requirements.txt]
+    outs: [models/onnx/yolo11n_tmtv_extra.onnx]
+
+  tensorrt:
+    cmd: python scripts/export_tensorrt.py
+    deps: [scripts/export_tensorrt.py, models/onnx/yolo11n_tmtv_extra.onnx, requirements.txt]
     outs:
-    - outputs/evaluation/yolo11n_tmtv_extra
-  preprocess_flir:
-    cmd: python scripts/data/preprocess_flir.py
+      - models/tensorrt/yolo11n_tmtv_extra_fp32.engine
+      - models/tensorrt/yolo11n_tmtv_extra_fp16.engine
+
+  track:
+    cmd:
+      - python scripts/tracking.py
+      - python scripts/tracking_metrics.py pytorch_fp32
+      - python scripts/tracking_metrics.py tensorrt_fp16
     deps:
-    - data/raw/flir
-    - scripts/data/preprocess_flir.py
-    outs:
-    - data/processed/flir
-  preprocess_extra:
-    cmd: python scripts/data/preprocess_extra.py
-    deps:
-    - data/raw/flir_dogs
-    - scripts/data/preprocess_extra.py
-    outs:
-    - data/processed/flir_extra
+      - scripts/tracking.py
+      - scripts/tracking_metrics.py
+      - configs/datasets/tmtv_extra.yaml
+      - data/raw/tmtv
+      - requirements.txt
+      - models/checkpoints/yolo11n_tmtv_extra/weights/best.pt
+      - models/tensorrt/yolo11n_tmtv_extra_fp16.engine
+    outs: [outputs/tracking/pytorch_fp32, outputs/tracking/tensorrt_fp16]

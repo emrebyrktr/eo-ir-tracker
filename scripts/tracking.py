@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 from time import perf_counter
 import csv
@@ -11,11 +12,15 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     warmup = 10
 
-    for name, weights in (
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark", action="store_true", help="FP16 only, no rendering, keep per-frame times")
+    benchmark = parser.parse_args().benchmark
+    models = (
         ("pytorch_fp32", "models/checkpoints/yolo11n_tmtv_extra/weights/best.pt"),
         ("tensorrt_fp16", "models/tensorrt/yolo11n_tmtv_extra_fp16.engine"),
-    ):
-        output = root / "outputs/tracking" / name
+    )
+    for name, weights in models[1:] if benchmark else models:
+        output = root / "outputs/tracking" / ("python_fp16" if benchmark else name)
         output.mkdir(parents=True, exist_ok=True)
 
         for sequence in sorted((root / "data/raw/tmtv/test").iterdir()):
@@ -24,12 +29,13 @@ if __name__ == "__main__":
                 key=lambda p: int(p.stem.rsplit("_", 1)[-1]),
             )
             model = YOLO(str(root / weights), task="detect")
-            height, width = cv2.imread(str(images[0])).shape[:2]
-            video = cv2.VideoWriter(
-                str(output / f"{sequence.name}.mp4"),
-                cv2.VideoWriter_fourcc(*"mp4v"), 10, (width, height),
-            )
-            times, tracks = [], []
+            if not benchmark:
+                height, width = cv2.imread(str(images[0])).shape[:2]
+                video = cv2.VideoWriter(
+                    str(output / f"{sequence.name}.mp4"),
+                    cv2.VideoWriter_fourcc(*"mp4v"), 10, (width, height),
+                )
+            times, tracks, samples = [], [], []
 
             for index, image in enumerate(images):
                 frame_id = int(image.stem.rsplit("_", 1)[-1])
@@ -47,6 +53,9 @@ if __name__ == "__main__":
                 torch.cuda.synchronize()
                 elapsed = perf_counter() - start
 
+                if benchmark:
+                    free, total = torch.cuda.mem_get_info()
+                    samples.append([frame_id, 1000 * elapsed, (total - free) / 2**20])
                 if index >= warmup:
                     times.append(elapsed)
 
@@ -57,9 +66,16 @@ if __name__ == "__main__":
                             x2 - x1, y2 - y1, score, int(cls),
                         ])
 
-                video.write(result.plot())
+                if not benchmark:
+                    video.write(result.plot())
 
-            video.release()
+            if benchmark:
+                with (output / f"{sequence.name}_times.csv").open("w", newline="") as file:
+                    writer = csv.writer(file)
+                    writer.writerow(["frame", "total_ms", "device_used_mib"])
+                    writer.writerows(samples)
+            else:
+                video.release()
 
             with (output / f"{sequence.name}.csv").open(
                 "w", newline="", encoding="utf-8"

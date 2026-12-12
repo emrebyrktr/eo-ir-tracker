@@ -6,13 +6,14 @@ import mlflow
 
 root = Path(__file__).resolve().parents[1]
 checkpoint = root / "models/checkpoints/yolo11n_tmtv_extra"
-evaluation = root / "outputs/evaluation/yolo11n_tmtv_extra"
-tracking = root / "outputs/tracking"
+evaluation = root / "outputs/evaluation/test_640/yolo11n_tmtv_extra"
+tracking = root / "outputs/tracking/pytorch_fp32"
 
 mlflow.set_tracking_uri("http://127.0.0.1:5000")
 mlflow.set_experiment("eo-ir-tracker")
 
-with mlflow.start_run(run_name=checkpoint.name):
+with mlflow.start_run(run_name=checkpoint.name) as run:
+    print(run.info.run_id)
     args = yaml.safe_load((checkpoint / "args.yaml").read_text(encoding="utf-8"))
     mlflow.log_params({
         key: args[key]
@@ -20,11 +21,9 @@ with mlflow.start_run(run_name=checkpoint.name):
     })
     mlflow.log_param("tracker", "ByteTrack")
 
-    metrics = json.loads((evaluation / "metrics.json").read_text(encoding="utf-8"))
-    mlflow.log_metrics({
-        "test/" + key.removeprefix("metrics/").replace("(B)", ""): value
-        for key, value in metrics.items() if key != "fitness"
-    })
+    with (evaluation / "metrics.csv").open(newline="") as file:
+        overall = next(csv.DictReader(file))
+    mlflow.log_metrics({f"test_640/{k}": float(v) for k, v in overall.items() if k != "class"})
 
     with (tracking / "tracking_metrics.csv").open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):

@@ -1,9 +1,16 @@
 {
-  "status": "draft_contract_validate_against_selected_model",
-  "source": {"modality": "thermal", "dtype": "uint8", "channels": 1},
+  "status": "tested_on_tmtv_extra_fp16",
+  "source": {
+    "modality": "thermal",
+    "dtype": "uint8",
+    "channels": 1
+  },
   "intensity_transform": "identity_for_prepared_8bit_baseline",
   "channel_transform": "replicate_identical_intensity_into_three_channels",
-  "input_size_hw": [640, 640],
+  "input_size_hw": [
+    640,
+    640
+  ],
   "resize": "aspect_ratio_preserving_letterbox",
   "interpolation": "linear",
   "padding_value": 114,
@@ -11,5 +18,5 @@
   "tensor_dtype": "float32",
   "normalization_scale": 0.00392156862745098,
   "normalization_offset": 0.0,
-  "note": "FP16 engine inputs must be handled according to actual engine I/O metadata. Higher-bit-depth input needs a separately recorded intensity mapping."
+  "note": "Raw TMTV frames are decoded in BGR, converted to RGB and normalized in FP32. See cpp/src/yolo.cpp."
 }

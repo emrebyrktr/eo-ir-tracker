@@ -96,3 +96,7 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 __MACOSX/
+
+# Machine-specific editor paths
+.vscode/
+.idea/

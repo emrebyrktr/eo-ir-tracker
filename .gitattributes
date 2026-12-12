@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+scripts/data/preprocess_*.py text eol=crlf
+*.hpp text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf
+CMakeLists.txt text eol=lf
