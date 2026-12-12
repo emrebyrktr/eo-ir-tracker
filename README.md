@@ -1,39 +1,39 @@
 # EO/IR Tracker
 
-Sabit kamerayla kaydedilen termal videolarda çoklu nesne tespiti ve takibi. Uygulama, seçilen nesneyi **2× dijital kadrajla** yakın planda gösterir.
+EO/IR Tracker detects and tracks multiple objects in thermal video from a fixed camera. A **2× digital crop** follows the selected object.
 
-![DaNang_02 sekansında geminin konumu ve 2× dijital kadrajın hareketi](docs/figures/danang.svg)
+![Ship position and 2× digital crop at frames 1, 72 and 143 of DaNang_02](docs/figures/danang.svg)
 
-`DaNang_02` sekansında seçilen gemi **143 kare boyunca aynı kimlikle** izlendi. Takip kutuları ile gerçek etiketler arasındaki ortalama IoU **%95,57** oldu.
+On `DaNang_02`, the selected ship kept **the same track ID across all 143 frames**. Its predicted bounding boxes had a **mean IoU of 95.57%** with the ground truth.
 
-## Tespit sonuçları
+## Detection results
 
-Ek termal verinin etkisini incelemek için üç eğitime de aynı YOLO11n ağırlıklarıyla (COCO) başlandı. [Veri sekans bazında ayrıldı](docs/DATASETS.md) ve modeller aynı 802 karede test edildi.
+The experiments compared FLIR pretraining and extra training images against a TMTV-only baseline. All three models started from the same COCO-pretrained YOLO11n weights and used the same 802 test frames. The [dataset split](docs/DATASETS.md) kept each sequence intact.
 
-| Deney | Eğitim |
+| Experiment | Training data and approach |
 | --- | --- |
-| TMTV-only | 1.485 TMTV karesi |
-| FLIR → TMTV | FLIR ADAS termal görüntüleriyle ön eğitim, ardından TMTV’de ince ayar |
-| TMTV Extra | TMTV eğitim kümesi ve FLIR_IR_Expansion’dan seçilen 537 ek görüntü |
+| TMTV-only | 1,485 TMTV training frames |
+| FLIR → TMTV | Training on FLIR ADAS thermal images, then fine-tuning on TMTV |
+| TMTV Extra | TMTV training set plus 537 images selected from FLIR_IR_Expansion |
 
-![TMTV testinde mAP@50–95 sonuçları. TMTV-only %47,92, FLIR → TMTV %51,58, TMTV Extra %50,52.](docs/figures/detection.svg)
+![TMTV test mAP@50–95 across three runs. TMTV-only scored 47.92%, FLIR → TMTV 51.58%, and TMTV Extra 50.52%.](docs/figures/detection.svg)
 
-**FLIR → TMTV, %51,58 ile en yüksek mAP@50–95 değerini verdi.** Yalnızca TMTV ile eğitilen modele göre insan sınıfında AP 10,64 puan arttı, bisiklette 2,37 puan düştü. Eğitim koşulları farklı olduğundan kazanımın tamamı FLIR’a bağlanamaz. Testte hayvan etiketi yok.
+**FLIR → TMTV achieved the highest mAP@50–95 at 51.58%.** Compared with TMTV-only, person AP rose by 10.64 percentage points and bicycle AP fell by 2.37 points. Training conditions varied, so the comparison cannot isolate the effect of FLIR pretraining. The test set has no animal annotations.
 
-## Takip performansı
+## Tracking performance
 
-Tespit skoru düştüğünde kimliği korumak için ByteTrack, düşük skorlu kutuları da Kalman filtresinin tahmin ettiği konumlarla eşleştirir.
+ByteTrack uses a Kalman filter to predict object positions. To preserve IDs when detection confidence drops, it tries to match remaining tracks to lower-confidence detections in a second pass.
 
-GTX 1650’de **TMTV Extra** modelinin aynı ONNX dosyasından iki TensorRT motoru üretildi. FP16, FP32’ye göre [hesaplama hızını](docs/results/gpu.csv) %11,2 artırırken mAP@50–95 kaybı yaklaşık 0,045 yüzde puanda kaldı. Bu nedenle takipte FP16 kullanıldı.
+The tracker uses **TMTV Extra in FP16**. Both TensorRT engines came from the same ONNX export. On a GTX 1650, FP16 increased [compute throughput](docs/results/gpu.csv) by 11.2% over FP32 while mAP@50–95 dropped by about 0.045 percentage points.
 
-![Aynı Extra FP16 motoruyla Python 44,02 FPS, C++ 74,02 FPS. Her iki uygulamada HOTA %61,20, IDF1 %68,84 ve 83 kimlik değişimi.](docs/figures/tracking.svg)
+![With the same Extra FP16 engine, Python ran at 44.02 FPS and C++ at 74.02 FPS. Both scored 61.20% HOTA and 68.84% IDF1 with 83 ID switches.](docs/figures/tracking.svg)
 
-Aynı FP16 motoruyla C++ uygulaması **Python’ın 1,68 katı hızda** çalıştı. Dört turun her birinde 4.830 kaydın tamamında kare, kimlik ve sınıf eşleşti. [Süre ölçümüne](docs/ARCHITECTURE.md) dosya okuma ve ByteTrack dahil, çizim ve kayıt hariçtir.
+Using the same FP16 engine, **C++ achieved 1.68× the throughput of Python**. Frame numbers, track IDs and classes matched across all 4,830 records in each of four runs. [Timing](docs/ARCHITECTURE.md) includes file reads and tracking, and excludes rendering and output writes.
 
-İlk [C++ sürümü](cpp) yapay zekâ desteğiyle geliştirildi.
+The first [C++ implementation](cpp) was developed with AI assistance.
 
-## Çalıştırma
+## Run the demo
 
-[Windows kurulumundan](docs/SETUP.md) sonra proje kökünde `.\scripts\demo.ps1` çalıştırın. Çıktı `outputs/demo/DaNang_02.mp4` dosyasına kaydedilir. Veri ve model dosyaları repoya dahil değildir.
+After completing the [Windows setup](docs/SETUP.md), run `.\scripts\demo.ps1` from the project root. The script saves the video to `outputs/demo/DaNang_02.mp4`. Datasets and model files are excluded from the repository.
 
-[Deney sonuçları](docs/results) · [Hata analizi](docs/ERROR_ANALYSIS.md) · [Yerel servis ve izleme](docs/SERVICE.md)
+[Experiment results](docs/results) · [Error analysis](docs/ERROR_ANALYSIS.md) · [Local service and monitoring](docs/SERVICE.md)
