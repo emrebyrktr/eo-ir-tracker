@@ -1,5 +1,6 @@
 #include "eoir/bytetrack.hpp"
 #include "eoir/crop.hpp"
+#include "eoir/labels.hpp"
 #include <stdexcept>
 #include <iostream>
 
@@ -42,6 +43,20 @@ int main() try {
     pair.update({a, b});
     auto reordered = pair.update({b, a});
     expect(reordered.size() == 2 && reordered[0].id == 1 && reordered[0].box.x < 200, "box order");
+    const cv::Rect box(8, 2, 35, 48);
+    std::vector<cv::Rect> occupied{box};
+    for (int i = 0; i < 4; ++i) {
+        int anchor = 0;
+        auto tag = placeLabel(box, {80, 19}, frame.size(), occupied, anchor);
+        expect(!tag.empty() && (tag & cv::Rect(cv::Point(), frame.size())) == tag, "label inside frame");
+        for (auto r : occupied) expect((tag & r).empty(), "label overlap");
+        occupied.push_back(tag);
+    }
+    int anchor = 0;
+    cv::Rect edge(120, 60, 170, 148);
+    auto tag = placeLabel(edge, {80, 19}, {320, 208}, {edge, {0, 0, 320, 60}, {32, 60, 88, 20}}, anchor);
+    expect(!tag.empty() && tag.br().x <= edge.x, "side placement near bottom edge");
+    expect(placeLabel(edge, {80, 19}, {64, 48}, {}, anchor).empty(), "label too wide");
     Crop crop(frame.size(), 1);
     a.id = 1;
     auto first = crop.advance({a});

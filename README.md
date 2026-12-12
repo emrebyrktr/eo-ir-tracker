@@ -4,7 +4,7 @@ EO/IR Tracker detects and tracks multiple objects in thermal video from a fixed 
 
 **Traffic · `HoaLac_S01_01`**
 
-The tracker assigns IDs to people, bicycles and cars in the same frame.
+Each label shows the predicted class and track ID. People are marked in cyan, bicycles in orange and cars in green.
 
 ![Thermal street scene with simultaneous person, bicycle and car tracks](docs/figures/hoalac.gif)
 
@@ -25,15 +25,20 @@ The blue box on the left marks the 2× crop on the right. Ship #1 kept its ID ac
 
 All three models started from the same COCO-pretrained YOLO11n weights. TMTV-only used 1,485 frames. FLIR → TMTV trained on FLIR ADAS thermal images before fine-tuning on TMTV. TMTV Extra added 537 images from FLIR_IR_Expansion directly to the TMTV training set.
 
-The [test set](docs/DATASETS.md) contains 802 frames from five separate sequences and has no animal annotations. Class columns show [AP@50–95](docs/results/detection.csv).
+The [TMTV test set](docs/DATASETS.md) contains 802 frames from five sequences. All 294 ship annotations come from `DaNang_02`. There are no animal annotations.
 
-| Training | mAP@50 | mAP@50–95 | Person | Bicycle | Car | Ship |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TMTV-only | 76.79% | 47.92% | 20.69% | **23.18%** | 70.48% | 77.31% |
-| FLIR → TMTV | **80.39%** | **51.58%** | **31.34%** | 20.81% | **71.96%** | 82.21% |
-| TMTV Extra | 79.40% | 50.52% | 29.78% | 20.74% | 68.71% | **82.84%** |
+[AP@50](docs/results/detection.csv) uses an IoU threshold of 0.50. AP@50–95 averages AP across ten thresholds from 0.50 to 0.95 and rewards tighter boxes. The mean across classes is mAP.
 
-Compared with TMTV-only, FLIR → TMTV gained 10.64 percentage points in person AP and lost 2.37 points in bicycle AP. Training conditions varied, so the comparison cannot isolate the effect of FLIR pretraining.
+| Training | Metric | Person | Bicycle | Car | Ship | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| TMTV-only | AP@50 | 52.55% | 62.08% | 92.68% | 99.85% | 76.79% |
+| TMTV-only | AP@50–95 | 20.69% | **23.18%** | 70.48% | 77.31% | 47.92% |
+| FLIR → TMTV | AP@50 | 63.95% | **63.81%** | **93.91%** | **99.89%** | **80.39%** |
+| FLIR → TMTV | AP@50–95 | **31.34%** | 20.81% | **71.96%** | 82.21% | **51.58%** |
+| TMTV Extra | AP@50 | **63.97%** | 61.13% | 92.60% | 99.88% | 79.40% |
+| TMTV Extra | AP@50–95 | 29.78% | 20.74% | 68.71% | **82.84%** | 50.52% |
+
+Compared with TMTV-only, FLIR → TMTV gained 10.64 percentage points in person AP@50–95 and lost 2.37 points in bicycle AP@50–95. Training conditions varied, so the comparison cannot isolate the effect of FLIR pretraining.
 
 ## Tracking performance
 

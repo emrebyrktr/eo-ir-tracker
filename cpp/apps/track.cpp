@@ -1,6 +1,7 @@
 #include "eoir/bytetrack.hpp"
 #include "eoir/crop.hpp"
 #include "eoir/detector.hpp"
+#include "eoir/labels.hpp"
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/videoio.hpp>
@@ -11,6 +12,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <unordered_map>
 
 namespace fs = std::filesystem;
 using namespace eoir;
@@ -57,15 +59,43 @@ struct Source {
     }
 };
 
-void draw(cv::Mat& frame, const Detection& d) {
-    static const char* labels[] = {"person", "bicycle", "car", "ship", "animal"};
-    const cv::Scalar color(70, 220, 250);
-    const auto name = std::string(labels[d.label]) + " #" + std::to_string(d.id);
-    cv::rectangle(frame, d.box, color, 2);
-    const int x = std::clamp(int(d.box.x), 0, std::max(0, frame.cols - 120));
-    const int y = std::max(18, int(d.box.y));
-    cv::rectangle(frame, {x, y - 18, 116, 18}, cv::Scalar::all(24), -1);
-    cv::putText(frame, name, {x + 3, y - 4}, cv::FONT_HERSHEY_SIMPLEX, .45, color, 1, cv::LINE_AA);
+void draw(cv::Mat& frame, const std::vector<Detection>& tracks, std::unordered_map<int, int>& anchors) {
+    static const char* names[] = {"person", "bike", "car", "ship", "animal"};
+    static const cv::Scalar colors[] = {
+        {255, 219, 58}, {53, 163, 255}, {105, 242, 132}, {70, 220, 250}, {227, 134, 255}
+    };
+    std::vector<cv::Rect> occupied;
+    for (const auto& d : tracks) {
+        occupied.push_back(d.box);
+        cv::rectangle(frame, d.box, colors[d.label], 2);
+    }
+    struct Caption { cv::Rect area; cv::Scalar color; std::string text; };
+    std::vector<Caption> captions;
+    std::unordered_map<int, int> next;
+    for (const auto& d : tracks) {
+        const auto text = std::string(names[d.label]) + " " + std::to_string(d.id);
+        const auto size = cv::getTextSize(text, cv::FONT_HERSHEY_SIMPLEX, .43, 1, nullptr);
+        int anchor = anchors[d.id];
+        const cv::Rect box = d.box;
+        auto tag = placeLabel(box, {size.width + 8, 19}, frame.size(), occupied, anchor);
+        if (tag.empty()) continue;
+        next[d.id] = anchor;
+        occupied.push_back(tag);
+        const auto color = colors[d.label];
+        captions.push_back({tag, color, text});
+        if (anchor >= 8) {
+            cv::Point tip = tag.tl() + cv::Point(tag.width / 2, tag.height / 2);
+            cv::line(frame, tip, {std::clamp(tip.x, box.x, box.br().x),
+                                  std::clamp(tip.y, box.y, box.br().y)}, color, 1, cv::LINE_AA);
+        }
+    }
+    // Draw the captions last so connector lines never cross the text.
+    for (const auto& [tag, color, text] : captions) {
+        cv::rectangle(frame, tag, color, cv::FILLED);
+        cv::putText(frame, text, tag.tl() + cv::Point(4, 14), cv::FONT_HERSHEY_SIMPLEX,
+                    .43, cv::Scalar::all(12), 1, cv::LINE_AA);
+    }
+    anchors.swap(next);
 }
 }
 
@@ -82,6 +112,7 @@ int main(int argc, char** argv) try {
     Detector detector(argv[1]);
     ByteTrack tracker;
     cv::VideoWriter video;
+    std::unordered_map<int, int> anchors;
     std::optional<Crop> crop;
     fs::create_directories(dir);
     std::ofstream csv(dir / (name + ".csv")), times(dir / (name + "_times.csv")), errors;
@@ -124,9 +155,9 @@ int main(int argc, char** argv) try {
             d.box &= cv::Rect2f(0, 0, float(frame.cols), float(frame.rows));
             csv << input.id << ',' << d.id << ',' << d.box.x << ',' << d.box.y << ',' << d.box.width
                 << ',' << d.box.height << ',' << d.score << ',' << d.label << '\n';
-            if (render) draw(frame, d);
         }
         if (!render) continue;
+        draw(frame, tracks, anchors);
         if (!video.isOpened()) {
             auto size = frame.size();
             if (selected) { crop.emplace(size, selected); size.width *= 2; }
