@@ -16,7 +16,7 @@ Kaynakta 13 train ve 5 test sekansı bulunur. `data/raw/tmtv/{train,test}/<sekan
 
 12 Aralık 2026 kontrolünde tüm 2.692 kaynak görüntü 640×480, tek kanallı uint8 olarak çözüldü. Üretilen PNG'lerin üç kanalı da kaynaktaki gri değerlerle eşleşti. Kareler arasında aynı ham piksel dizisinin tekrarı bulunmadı. Bu kontrol benzer sahneleri veya ardışık kareleri bağımsız örnek durumuna getirmez. 15.223 kutunun sınıf eşlemesi ve kırpma sonrası koordinatları kaynakla 0,001 piksel toleransında karşılaştırıldı. Bir karede aynı kaynak ID'nin tekrarına rastlanmadı.
 
-README’deki [GIF](figures/danang.gif), `DaNang_02` sekansında C++ uygulamasının ürettiği takip videosundan dönüştürüldü. Kaynak görüntüler [TMTV Thermal-MOT](https://github.com/aquarter147/TMTV_Thermal_MOT) veri setine aittir. [Kaynak deponun lisansı](https://github.com/aquarter147/TMTV_Thermal_MOT/blob/main/LICENSE) · © 2024 Tung Phan.
+README’deki [trafik](figures/hoalac.gif) ve [gemi](figures/danang.gif) GIF’leri, C++ uygulamasının `HoaLac_S01_01` ve `DaNang_02` sekanslarında ürettiği videolardan dönüştürüldü. Önizlemeler, kaynak videoların süresini koruyarak her iki kareden birini gösterir. Takip kalitesi tüm kaynak karelerde ölçüldü. Kaynak görüntüler [TMTV Thermal-MOT](https://github.com/aquarter147/TMTV_Thermal_MOT) veri setine aittir. [Kaynak deponun lisansı](https://github.com/aquarter147/TMTV_Thermal_MOT/blob/main/LICENSE) · © 2024 Tung Phan.
 
 ## FLIR ADAS
 
