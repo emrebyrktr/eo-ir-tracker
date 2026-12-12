@@ -1,0 +1,79 @@
+name: Tracker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: API
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m compileall -q scripts service
+          python -m unittest discover -s tests -v
+      - name: C++ core
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopencv-dev
+          cmake -S . -B build -DEOIR_TENSORRT=OFF -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target eoir_tests --parallel 2
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Monitoring
+        run: |
+          docker compose --env-file .env.example --profile monitoring config --quiet
+          docker run --rm -v "$PWD/monitoring:/config:ro" --entrypoint promtool prom/prometheus:v3.16.0 check config /config/prometheus.yml
+          python -m json.tool monitoring/dashboard/tracker.json >/dev/null
+
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Prepare native dependencies
+        run: |
+          function Get-VerifiedFile($Url, $Path, $Hash) {
+            Invoke-WebRequest $Url -OutFile $Path
+            if ((Get-FileHash $Path).Hash -ne $Hash) { throw "Checksum mismatch for $Path" }
+          }
+          Get-VerifiedFile 'https://github.com/opencv/opencv/releases/download/4.12.0/opencv-4.12.0-windows.exe' opencv.exe 'b753b14d880b9bc8d89d6acd3b665c040baec0211078435432fcae117db707af'
+          Get-VerifiedFile 'https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvcc/windows-x86_64/cuda_nvcc-windows-x86_64-12.9.86-archive.zip' crt.zip '227b109663b5e57d2718bcabb24a4ba0d9d4e52d958e327dc476f7c28691be85'
+          7z x opencv.exe "opencv/build/*" -y
+          Expand-Archive crt.zip deps
+          python -m venv .venv
+          .venv/Scripts/python.exe -m pip install nvidia-cuda-runtime-cu12==12.9.79
+          python scripts/setup_tensorrt.py
+      - name: Build and test Windows x64
+        run: |
+          $env:Path = "$PWD/opencv/build/x64/vc16/bin;$env:Path"
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DOpenCV_DIR=$PWD/opencv/build" "-DCUDA_CRT_DIR=$PWD/deps/cuda_nvcc-windows-x86_64-12.9.86-archive/include"
+          cmake --build build --config Release --parallel 2
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          Compress-Archive -Path build/Release/thermal_tracker.exe,docs/SETUP.md -DestinationPath tracker-win-x64.zip
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$env:GITHUB_REF_NAME" tracker-win-x64.zip --verify-tag --generate-notes

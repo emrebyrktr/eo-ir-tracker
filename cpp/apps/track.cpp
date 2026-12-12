@@ -7,6 +7,7 @@
 #include <cuda_runtime_api.h>
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -94,8 +95,10 @@ int main(int argc, char** argv) try {
         errors << "frame,visible,error_x,error_y\n";
     }
     cv::Mat frame;
+    const bool monitored = std::getenv("EOIR_MONITOR") != nullptr;
     int count = 0;
     while (true) {
+        if (monitored && fs::exists(dir / ".stop")) return 3;
         Timing t;
         const auto start = Clock::now();
         if (!input.read(frame)) break;
@@ -114,6 +117,9 @@ int main(int argc, char** argv) try {
               << t.tracking << ',' << t.total << ',' << t.upload << ',' << t.gpu << ',' << t.download << ','
               << (total - available) / 1048576.0 << '\n';
         ++count;
+        // Only the API consumes this stream. Keep I/O outside the benchmark timer.
+        if (monitored)
+            std::cout << count << ' ' << t.total << ' ' << t.gpu << ' ' << tracks.size() << std::endl;
         for (auto& d : tracks) {
             d.box &= cv::Rect2f(0, 0, float(frame.cols), float(frame.rows));
             csv << input.id << ',' << d.id << ',' << d.box.x << ',' << d.box.y << ',' << d.box.width

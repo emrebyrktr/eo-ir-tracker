@@ -15,6 +15,17 @@ Tespit karşılaştırmasında öne çıkan model ile uygulamada çalışan mode
 
 [Hata analizi ve deney planı](docs/ERROR_ANALYSIS.md) · [Kurulum](docs/SETUP.md) · [Veri ve etiketler](docs/DATASETS.md) · [C++ mimarisi](docs/ARCHITECTURE.md) · [Ölçüm ayrıntıları](docs/BENCHMARKS.md) · [Sonuç dosyaları](docs/results)
 
+## FastAPI ve canlı izleme
+
+[Servis kılavuzu](docs/SERVICE.md) · [GitHub Actions](.github/workflows/ci.yml) · [API](http://127.0.0.1:8000/docs) · [Grafana](http://127.0.0.1:3000/d/eo-ir-tracker/eo-ir-tracker)
+
+Hazır Windows kurulumunda FastAPI, C++ uygulamasını tek GPU görevi olarak yönetir. Docker Compose ile Prometheus ve Grafana yerelde çalışır. Her görevin CSV ve isteğe bağlı MP4 dosyaları ayrı kaydedilir.
+
+```powershell
+docker compose up -d prometheus grafana
+.\.venv\Scripts\python.exe -m uvicorn service.app:app --host 127.0.0.1 --port 8000
+```
+
 ## Demo
 
 Hazır yerel Windows kurulumunda proje kökünden çalıştırın. Yeni bir klonda önce [kurulum adımlarını](docs/SETUP.md) izleyin. Veri, model ağırlıkları ve derlenmiş engine GitHub'da dağıtılmıyor.
